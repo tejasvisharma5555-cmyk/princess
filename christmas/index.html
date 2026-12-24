@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas with Pingu, Motu & Tiddu</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/characters.css">
+<link rel="stylesheet" href="xmas.css">
+</head>
+<body>
+  <!-- sky -->
+  <div class="sky" aria-hidden="true"><div class="moon"></div><div class="stars"></div><div class="hills far"></div><div class="hills near"></div></div>
+
+  <!-- the walkable street -->
+  <div class="viewport" id="viewport">
+    <div class="world" id="world">
+      <div class="ground"></div>
+      <div class="walkers" id="walkers"></div>
+    </div>
+  </div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <!-- HUD -->
+  <a class="hud-btn home" href="../" title="Back to the museum">👑</a>
+  <nav class="minimap" id="minimap" aria-label="Places"></nav>
+  <button class="hud-btn sound" id="soundBtn" aria-pressed="true" title="Music">♪</button>
+
+  <div class="controls" id="controls">
+    <button class="ctl" id="leftBtn" aria-label="Walk left">◀</button>
+    <button class="enter" id="enterBtn" hidden></button>
+    <button class="ctl" id="rightBtn" aria-label="Walk right">▶</button>
+  </div>
+
+  <!-- start -->
+  <div class="intro" id="intro">
+    <div class="intro-card">
+      <div class="intro-chars" id="introChars"></div>
+      <h1 id="introTitle"></h1>
+      <button class="start" id="startBtn">Start ❄</button>
+      <p class="hint">◀ ▶ to walk · tap a place to go there</p>
+    </div>
+  </div>
+
+  <!-- panels -->
+  <div class="panel" id="panel" hidden>
+    <div class="panel-card" id="panelCard"></div>
+    <button class="close" id="closeBtn" aria-label="Close">✕</button>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden><img alt=""><p></p></div>
+
+  <script src="content.js"></script>
+  <script src="../js/characters.js"></script>
+  <script src="xmas.js"></script>
+</body>
+</html>

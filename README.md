@@ -48,3 +48,7 @@ Cartoon Pingu & Motu also follow her from room to room, saying something in each
 Finding all six opens **The Throne Room**. The crown badge (top-right) tracks how much of the kingdom she has explored and gives gentle hints. Progress is saved in her browser.
 
 To reset progress while testing, run `localStorage.removeItem("royal-museum-muskan-v1")` in the browser console.
+
+## 🎄 Christmas Town (`/christmas`)
+
+A separate page where cartoon Pingu, Motu and Tiddu walk a snowy street together: Christmas Tree (hang photos), Motu's Birthday (8 December gift with Tiddu), Snow Court, Bowling Alley and the Snow Globe. All text is in `christmas/content.js`. Pingu's final message goes in `message:` there.
