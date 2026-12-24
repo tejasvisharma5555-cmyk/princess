@@ -25,6 +25,11 @@
         <circle cx="87" cy="31" r="5" fill="#fff"/>
         <rect x="${who === "pingu" ? 22 : 25}" y="25" width="${who === "pingu" ? 56 : 50}" height="9" rx="4.5" fill="#fff"/>
       </g>`);
+    head.insertAdjacentHTML("beforeend", `
+      <g class="wrinkles" stroke="#a87a5a" stroke-width=".9" fill="none" stroke-linecap="round"><path d="M33.5 46.5 l-3.5 -1.2 M33.5 50 l-3.5 1.2 M66.5 46.5 l3.5 -1.2 M66.5 50 l3.5 1.2 M43 37.5 h14"/></g>
+      <g class="glasses" fill="rgba(255,255,255,.15)" stroke="#5a4030" stroke-width="1.5"><circle cx="41.5" cy="48" r="5.6"/><circle cx="58.5" cy="48" r="5.6"/><path d="M47.1 47.5 q2.9 -2 5.8 0" fill="none"/></g>`);
+    if (who === "pingu") $(".arm-l", el).insertAdjacentHTML("beforeend", `
+      <g class="cane" stroke="#6b3b1f" stroke-width="3.2" fill="none" stroke-linecap="round"><path d="M27 113 V163"/><path d="M27 114 q0 -7 7 -7 q6 0 6 6"/></g>`);
     head.insertAdjacentHTML("beforebegin", `
       <g class="scarf">
         <rect x="36" y="62" width="28" height="9" rx="4.5" fill="${scarf}"/>
@@ -233,7 +238,7 @@
     requestAnimationFrame(frame);
   }
   function step(dt) {
-    const ch = walkers.offsetHeight || 180, speed = Math.max(260, vw * 0.32);
+    const ch = walkers.offsetHeight || 180, speed = Math.max(260, vw * 0.32) * (S.auto != null && !S.l && !S.r ? 1.8 : 1);
     let v = (S.r ? 1 : 0) - (S.l ? 1 : 0);
     if (!v && S.auto != null) {
       const d = S.auto - S.motu;
@@ -370,6 +375,62 @@
     });
   }
   const wait = (ms, alive) => new Promise((res, rej) => setTimeout(() => alive() ? res() : rej("stop"), ms));
+
+  /* ---------- the ending: growing old together ---------- */
+  function forever(root) {
+    const st = $("#fStage", root), sub = $("#fSub", root), play = $("#fPlay", root);
+    const lines = X.forever.lines;
+    let run = 0, pingu_ = null, motu_ = null;
+    const alive = r => () => r === run && document.body.contains(st);
+    const subtitle = t => { sub.classList.remove("on"); void sub.offsetWidth; sub.innerHTML = t; if (t) sub.classList.add("on"); };
+    async function film() {
+      const r = ++run, ok = alive(r);
+      play.hidden = true; subtitle(""); st.classList.remove("aging", "ended");
+      [pingu_, motu_].forEach(c => c && c.remove());
+      const p = person("pingu", "hold"), m = person("motu", "hold-l");
+      pingu_ = p; motu_ = m;
+      [p, m].forEach(c => { c.style.transitionDuration = "0s"; });
+      p.style.left = "22%"; m.style.left = "33%"; p.style.bottom = m.style.bottom = "9%";
+      st.append(p, m);
+      try {
+        await wait(1800, ok);
+        popHearts(st, 27, 62, 4);
+        await wait(1400, ok);
+        // the years go by
+        st.classList.add("aging"); p.classList.add("old"); m.classList.add("old");
+        p.classList.remove("hold"); m.classList.remove("hold-l");
+        const W = st.clientWidth, H = st.clientHeight, ch = m.offsetHeight;
+        const seatX = 0.66 * W;
+        [p, m].forEach(c => { c.style.transitionDuration = "5s"; c.classList.add("walking"); });
+        m.style.left = (seatX / W * 100) + "%";
+        p.style.left = ((seatX - ch * 0.42) / W * 100) + "%";
+        await wait(5100, ok);
+        [p, m].forEach(c => { c.classList.remove("walking"); c.style.transitionDuration = "0s"; });
+        await wait(500, ok);
+        // she sits, he rests his head in her lap
+        m.classList.add("sitting"); m.style.bottom = "12%";
+        await wait(900, ok);
+        p.classList.add("lying");
+        p.style.left = ((seatX - ch * 0.26) / W * 100) + "%";
+        p.style.bottom = ((0.12 * H - ch * 0.15) / H * 100) + "%";
+        await wait(1000, ok);
+        m.classList.add("hold-l", "blush");
+        popHearts(st, seatX / W * 100, 60, 5);
+        await wait(1300, ok);
+        for (let i = 0; i < lines.length; i++) {
+          subtitle(esc(lines[i]));
+          await wait(i === lines.length - 1 ? 6500 : 3000, ok);
+        }
+        subtitle(`<span class="f-sig">${esc(X.signature)}</span>`);
+        st.classList.add("ended");
+        popHearts(st, seatX / W * 100, 60, 7);
+        await wait(3500, ok);
+        play.textContent = "↻"; play.setAttribute("aria-label", "Play again"); play.hidden = false;
+      } catch { /* stopped */ }
+    }
+    play.addEventListener("click", film);
+    return () => { run++; };
+  }
 
   const PANELS = {
     /* ---------- the tree ---------- */
@@ -586,6 +647,13 @@
             <div class="g-tree">${treeArt()}</div><div class="g-chars"></div></div>
           <div class="globe-base">Pingu &amp; Motu</div>
         </button>
+        <div class="stage forever" id="fStage">
+          <div class="f-tint"></div><div class="f-moon"></div><div class="snowfall"></div>
+          <div class="f-ground"></div><div class="f-lamp"></div>
+          <div class="bench"><i class="b-back"></i><i class="b-seat"></i><i class="b-leg l"></i><i class="b-leg r"></i></div>
+          <div class="f-sub" id="fSub" aria-live="polite"></div>
+          <button class="f-play" id="fPlay" aria-label="Play">▶</button>
+        </div>
         <div class="letter">${paras.length ? paras.map(p => `<p>${esc(p)}</p>`).join("") + `<p class="sig">${esc(X.signature)}</p>` : `<p class="empty">✍️</p>`}</div>`;
       const g = $("#globe", root), gc = $(".g-chars", root), fl = $(".g-flakes", root);
       const p = person("pingu", "hold blush"), m = person("motu", "hold-l blush"), d = tiddu();
@@ -600,6 +668,7 @@
         say(d, "Woof! 🐾", 1400);
       });
       markDone("globe");
+      return forever(root);
     }
   };
 })();

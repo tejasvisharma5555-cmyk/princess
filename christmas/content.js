@@ -41,8 +41,19 @@ window.XMAS = {
 
   /* THE FINAL MESSAGE: Pingu writes this one himself.
      Put each paragraph on its own line inside the quotes, separated by \n\n */
-  message: "",
+  message: "I know I overthink. I know I annoy you. I know I ask a lot of questions.\n\nBut one thing is true: whenever the time comes, I want to take my last breath in your lap.",
   signature: "Your Pingu",
+
+  /* The ending film (growing old together): Pingu's lines, one at a time */
+  forever: {
+    lines: [
+      "I know I overthink.",
+      "I know I annoy you.",
+      "I know I ask a lot of questions.",
+      "But one thing is true…",
+      "Whenever the time comes, I want to take my last breath in your lap."
+    ]
+  },
 
   music: "../assets/khat.mp3"
 };

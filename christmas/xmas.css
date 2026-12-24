@@ -219,3 +219,44 @@ button { font: inherit; cursor: pointer; }
   .court-stage .char-motu { left: 40%; height: 38%; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+
+/* ---------------- growing old together ---------------- */
+.char .glasses, .char .wrinkles, .char .cane { opacity: 0; transition: opacity 2s 1.5s; }
+.char.old .glasses, .char.old .wrinkles, .char.old .cane { opacity: 1; }
+.char .hair, .char .hair-back, .char .hair-front { transition: fill 4s 1s; }
+.char.old .hair, .char.old .hair-back, .char.old .hair-front { fill: #dedfe4; }
+.char.old.walking .figure { animation-duration: .8s; }
+.char.old.walking .leg-l, .char.old.walking .leg-r, .char.old.walking .arm-l, .char.old.walking .arm-r { animation-duration: .8s; }
+.char.lying { transform: translateX(-50%) rotate(90deg); transition: transform 1s var(--ease); }
+.char.lying .cane { opacity: 0; transition-delay: 0s; }
+.char.lying .figure { animation: none; }
+.forever .char.lying { z-index: 4; }
+.char.lying .santa { opacity: 0; transition: opacity .4s; }
+.forever .char.sitting .shadow, .forever .char.lying .shadow { opacity: 0; }
+
+.forever { margin-top: 30px; background: linear-gradient(#0b1638, #1d3270 62%, #eef3fb 62.2%, #cdd9ee); }
+.forever .f-tint { position: absolute; inset: 0 0 38% 0; opacity: 0; pointer-events: none; }
+.forever.aging .f-tint { animation: years 5s ease-in-out; }
+@keyframes years {
+  0% { opacity: 0; background: #ffb98a; } 12% { opacity: .75; background: #ffb98a; } 24% { opacity: .8; background: #9fd4ff; }
+  36% { opacity: .75; background: #ff9fc0; } 48% { opacity: .8; background: #ffd27a; } 60% { opacity: .75; background: #9fd4ff; }
+  72% { opacity: .7; background: #ffb98a; } 100% { opacity: 0; background: #0b1638; }
+}
+.forever .f-moon { position: absolute; left: 10%; top: 10%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #fffbe6, #efe0a8); box-shadow: 0 0 40px 10px rgba(255, 246, 200, .25); }
+.forever .f-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(#fbfdff, #d5e0f2); }
+.forever .f-lamp { position: absolute; left: 86%; bottom: 14%; width: 1.2%; height: 56%; background: #3a3f52; }
+.forever .f-lamp::before { content: ""; position: absolute; top: -4%; left: 50%; transform: translateX(-50%); width: 300%; aspect-ratio: 1; border-radius: 4px; background: radial-gradient(circle, #fff6cf, #f6c75b); box-shadow: 0 0 50px 22px rgba(255, 210, 120, .35); }
+.bench { position: absolute; left: 66%; bottom: 10%; width: 34%; height: 26%; transform: translateX(-50%); z-index: 2; }
+.bench i { position: absolute; display: block; background: #7a4a2a; border-radius: 4px; }
+.bench .b-seat { left: 0; right: 0; bottom: 34%; height: 10%; background: #8a5632; box-shadow: 0 4px 0 #5a341c; }
+.bench .b-back { left: 3%; right: 3%; top: 0; height: 30%; background: repeating-linear-gradient(#8a5632 0 40%, transparent 40% 60%); }
+.bench .b-leg { bottom: 0; width: 4%; height: 40%; background: #2e2a2a; }
+.bench .b-leg.l { left: 8%; } .bench .b-leg.r { right: 8%; }
+.bench .b-seat::before { content: ""; position: absolute; left: 2%; right: 2%; top: -40%; height: 50%; background: #fff; border-radius: 6px 6px 2px 2px; }
+.forever .char { z-index: 3; }
+.f-sub { position: absolute; left: 6%; right: 6%; top: 7%; z-index: 6; text-align: center; font-family: var(--hand); font-weight: 700; font-size: clamp(20px, 3.4vw, 34px); line-height: 1.2; color: #fff8e6; text-shadow: 0 2px 12px rgba(0,0,0,.6); opacity: 0; transform: translateY(8px); transition: opacity .8s, transform .8s; }
+.f-sub.on { opacity: 1; transform: none; }
+.f-sig { font-family: var(--script); font-weight: 400; font-size: 1.3em; color: #ffd6e2; }
+.f-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 8; width: 84px; height: 84px; border-radius: 50%; border: 3px solid rgba(255,255,255,.8); background: rgba(200, 32, 46, .85); color: #fff; font-size: 34px; box-shadow: 0 10px 30px rgba(0,0,0,.4); animation: fpulse 1.6s ease-in-out infinite; }
+@keyframes fpulse { 50% { transform: translate(-50%, -50%) scale(1.08); } }
+@media (max-width: 760px) { .forever { aspect-ratio: 1 / 1; } .bench { width: 56%; left: 64%; height: 22%; } .forever .f-sub { top: 5%; } .forever .f-ground { height: 24%; } }
